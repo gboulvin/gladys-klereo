@@ -3,177 +3,456 @@
   "type": "device",
   "name": "Klereo",
   "description": {
-    "en": "Gestion de piscine française Klereo Connect",
-    "fr": "Intégration Klereo pour Gladys Assistant.",
-    "de": "Klereo-Integration für Gladys Assistant.",
-    "es": "Integración de Klereo para Gladys Assistant."
+    "en": "Monitor and control your Klereo Connect pool: probes, filtration, lights",
+    "fr": "Suivez et pilotez votre piscine Klereo Connect : sondes, filtration, lumières",
+    "de": "Überwachen und steuern Sie Ihren Klereo-Connect-Pool: Sonden, Filter, Licht",
+    "es": "Supervise y controle su piscina Klereo Connect: sondas, filtración, luces"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-klereo:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-klereo/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Klereo Connect account",
+        "fr": "Compte Klereo Connect",
+        "de": "Klereo-Connect-Konto",
+        "es": "Cuenta Klereo Connect"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the login and password of your Klereo Connect account (connect.klereo.fr). Klereo refreshes its data every 10 minutes: polling faster is useless and may get your account banned.",
+        "fr": "Utilisez l'identifiant et le mot de passe de votre compte Klereo Connect (connect.klereo.fr). Klereo actualise ses données toutes les 10 minutes : interroger plus vite est inutile et peut faire bannir votre compte.",
+        "de": "Verwenden Sie Login und Passwort Ihres Klereo-Connect-Kontos (connect.klereo.fr). Klereo aktualisiert seine Daten alle 10 Minuten: häufigeres Abfragen ist nutzlos und kann Ihr Konto sperren lassen.",
+        "es": "Use el usuario y la contraseña de su cuenta Klereo Connect (connect.klereo.fr). Klereo actualiza sus datos cada 10 minutos: consultar más rápido es inútil y puede bloquear su cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://connect.klereo.fr",
+          "label": {
+            "en": "Klereo Connect",
+            "fr": "Klereo Connect",
+            "de": "Klereo Connect",
+            "es": "Klereo Connect"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "login",
+      "type": "string",
+      "label": {
+        "en": "Login",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Your Klereo Connect login.",
+        "fr": "Votre identifiant Klereo Connect.",
+        "de": "Ihr Klereo-Connect-Benutzername.",
+        "es": "Su usuario de Klereo Connect."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Your Klereo Connect password.",
+        "fr": "Votre mot de passe Klereo Connect.",
+        "de": "Ihr Klereo-Connect-Passwort.",
+        "es": "Su contraseña de Klereo Connect."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the pool is read, in seconds (10 minutes minimum, Klereo's own pace).",
+        "fr": "Fréquence de lecture de la piscine, en secondes (10 minutes minimum, le rythme de Klereo).",
+        "de": "Wie oft der Pool gelesen wird, in Sekunden (mindestens 10 Minuten, Klereos Takt).",
+        "es": "Frecuencia de lectura de la piscina, en segundos (mínimo 10 minutos, el ritmo de Klereo)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 600,
+      "min": 600,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alert_raised",
+      "label": {
+        "en": "Pool alert raised",
+        "fr": "Alerte piscine déclenchée",
+        "de": "Pool-Warnung ausgelöst",
+        "es": "Alerta de piscina activada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Klereo reports a new alert on a pool (pH, pressure, flow...).",
+        "fr": "Klereo signale une nouvelle alerte sur une piscine (pH, pression, débit...).",
+        "de": "Klereo meldet eine neue Warnung für einen Pool (pH, Druck, Durchfluss...).",
+        "es": "Klereo informa de una nueva alerta en una piscina (pH, presión, caudal...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "code",
+          "type": "string",
+          "label": {
+            "en": "Alert code",
+            "fr": "Code d'alerte",
+            "de": "Warncode",
+            "es": "Código de alerta"
+          },
+          "placeholder": {
+            "en": "e.g. 3",
+            "fr": "ex. 3",
+            "de": "z. B. 3",
+            "es": "p. ej. 3"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "code",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Alert code",
+            "fr": "Code d'alerte",
+            "de": "Warncode",
+            "es": "Código de alerta"
+          }
+        },
+        {
+          "key": "pool_name",
+          "type": "string",
+          "label": {
+            "en": "Pool name",
+            "fr": "Nom de la piscine",
+            "de": "Poolname",
+            "es": "Nombre de la piscina"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_output",
+      "label": {
+        "en": "Switch a pool output",
+        "fr": "Commander une sortie de piscine",
+        "de": "Pool-Ausgang schalten",
+        "es": "Controlar una salida de piscina"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Turn the lights, filtration, heating or an auxiliary on or off.",
+        "fr": "Allume ou éteint l'éclairage, la filtration, le chauffage ou un auxiliaire.",
+        "de": "Schaltet Licht, Filtration, Heizung oder ein Zusatzgerät ein oder aus.",
+        "es": "Enciende o apaga la luz, la filtración, la calefacción o un auxiliar."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          },
+          "required": true
+        },
+        {
+          "key": "output",
+          "type": "select",
+          "label": {
+            "en": "Output",
+            "fr": "Sortie",
+            "de": "Ausgang",
+            "es": "Salida"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "en": "Lighting",
+                "fr": "Éclairage",
+                "de": "Beleuchtung",
+                "es": "Iluminación"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "en": "Filtration",
+                "fr": "Filtration",
+                "de": "Filtration",
+                "es": "Filtración"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Heating",
+                "fr": "Chauffage",
+                "de": "Heizung",
+                "es": "Calefacción"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "en": "Auxiliary 1",
+                "fr": "Auxiliaire 1",
+                "de": "Zusatz 1",
+                "es": "Auxiliar 1"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "en": "Auxiliary 2",
+                "fr": "Auxiliaire 2",
+                "de": "Zusatz 2",
+                "es": "Auxiliar 2"
+              }
+            },
+            {
+              "value": "7",
+              "label": {
+                "en": "Auxiliary 3",
+                "fr": "Auxiliaire 3",
+                "de": "Zusatz 3",
+                "es": "Auxiliar 3"
+              }
+            },
+            {
+              "value": "9",
+              "label": {
+                "en": "Auxiliary 4",
+                "fr": "Auxiliaire 4",
+                "de": "Zusatz 4",
+                "es": "Auxiliar 4"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "en": "Auxiliary 5",
+                "fr": "Auxiliaire 5",
+                "de": "Zusatz 5",
+                "es": "Auxiliar 5"
+              }
+            },
+            {
+              "value": "11",
+              "label": {
+                "en": "Auxiliary 6",
+                "fr": "Auxiliaire 6",
+                "de": "Zusatz 6",
+                "es": "Auxiliar 6"
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "en": "Auxiliary 7",
+                "fr": "Auxiliaire 7",
+                "de": "Zusatz 7",
+                "es": "Auxiliar 7"
+              }
+            },
+            {
+              "value": "13",
+              "label": {
+                "en": "Auxiliary 8",
+                "fr": "Auxiliaire 8",
+                "de": "Zusatz 8",
+                "es": "Auxiliar 8"
+              }
+            },
+            {
+              "value": "14",
+              "label": {
+                "en": "Auxiliary 9",
+                "fr": "Auxiliaire 9",
+                "de": "Zusatz 9",
+                "es": "Auxiliar 9"
+              }
+            }
+          ]
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Marche",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "applied",
+          "type": "boolean",
+          "label": {
+            "en": "Command applied",
+            "fr": "Commande appliquée",
+            "de": "Befehl ausgeführt",
+            "es": "Orden aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_pool",
+      "label": {
+        "en": "Refresh a pool",
+        "fr": "Rafraîchir une piscine",
+        "de": "Pool aktualisieren",
+        "es": "Actualizar una piscina"
+      },
+      "description": {
+        "en": "Read the latest probe values and outputs of a pool now.",
+        "fr": "Lit maintenant les dernières mesures et sorties d'une piscine.",
+        "de": "Liest jetzt die aktuellen Messwerte und Ausgänge eines Pools.",
+        "es": "Lee ahora las últimas mediciones y salidas de una piscina."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "probes",
+          "type": "number",
+          "label": {
+            "en": "Probes read",
+            "fr": "Sondes lues",
+            "de": "Gelesene Sonden",
+            "es": "Sondas leídas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pool_status",
+      "label": {
+        "en": "Pool status",
+        "fr": "État de la piscine",
+        "de": "Poolstatus",
+        "es": "Estado de la piscina"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Water temperature, pH, redox, filtration, alerts and lights.",
+        "fr": "Température de l'eau, pH, redox, filtration, alertes et éclairage.",
+        "de": "Wassertemperatur, pH, Redox, Filtration, Warnungen und Licht.",
+        "es": "Temperatura del agua, pH, redox, filtración, alertas y luz."
+      },
+      "icon": "droplet",
+      "settings": [
+        {
+          "key": "pool",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          },
+          "required": true
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }
