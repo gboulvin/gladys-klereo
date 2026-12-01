@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Klereo integration, created from the Gladys JavaScript template.
+- Klereo Connect cloud client (login, pools, probes, outputs) and one Gladys device per pool: water, air and technical room temperature, pH, redox and filter pressure sensors, plus switches for lighting, filtration, heating and auxiliaries.
+- Scene trigger `alert_raised`, scene actions `set_output` and `refresh_pool`, dashboard widget `pool_status`, and a "Test the connection" button.
+- Manifest texts, messages and documentation in English, French, German and Spanish.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked against the latest version (0.16.1, already installed).
+
+### Removed
+
+- The template demo devices, the Open-Meteo weather example and their scenes, widget, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-klereo/commits/main

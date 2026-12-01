@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3c7d"/>
+      <stop offset="1" stop-color="#0aa6c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- pool: rounded basin seen from the side, water with waves -->
+  <rect x="190" y="250" width="420" height="190" rx="26" fill="#e8f6fb"/>
+  <path d="M206 330 q 24 -22 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 V414 a 14 14 0 0 1 -14 14 H220 a 14 14 0 0 1 -14 -14 Z" fill="#35c3e8"/>
+  <path d="M206 366 q 24 -22 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 t 48 0 V414 a 14 14 0 0 1 -14 14 H220 a 14 14 0 0 1 -14 -14 Z" fill="#1d9fd0" opacity="0.8"/>
+  <!-- ladder -->
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+    <path d="M520 216 V318 M560 216 V318 M520 244 H560 M520 278 H560"/>
+    <path d="M520 216 q0 -22 20 -22 q20 0 20 22"/>
+  </g>
+  <!-- water drop -->
+  <path d="M120 150 C 88 108 70 84 70 62 a 50 50 0 0 1 100 0 C 170 84 152 108 120 150 Z" fill="#ffffff" opacity="0.92"/>
+  <text x="400" y="150" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="104" fill="#ffffff">Klereo</text>
+  <text x="400" y="500" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#e8f6fb">Piscine connectée · Gladys</text>
+</svg>
